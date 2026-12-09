@@ -1,0 +1,13 @@
+#SECRETS
+.env
+.env.*
+
+# SERVICE ACCOUNT KEYS
+*credentials*.json
+*service-account*.json
+
+# PYTHON
+*.pyc
+.venv/
+__pycache__/
+Thumbs.db
