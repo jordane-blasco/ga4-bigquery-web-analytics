@@ -1,14 +1,14 @@
 -- =============================================================================
--- Mini-test S1 : requêtes GA4 dans BigQuery, refaites sans IA
--- Table   : bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*
--- Période : du 1er au 7 décembre 2020
--- Date    : 12 décembre 2026
+-- S1 mini-test: GA4 queries in BigQuery, redone without AI
+-- Table : bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*
+-- Period: 1 to 7 December 2020
+-- Date  : 12 December 2026
 -- =============================================================================
 
 
 -- -----------------------------------------------------------------------------
--- Requête 0 : aperçu du modèle de données sur la période
--- Attention : SELECT * lit toutes les colonnes. Préférer l'aperçu de la table.
+-- Query 0: preview of the data model over the period
+-- Warning: SELECT * reads every column. Prefer the table's Preview tab (free).
 -- -----------------------------------------------------------------------------
 SELECT *
 FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
@@ -16,8 +16,8 @@ WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201207';
 
 
 -- -----------------------------------------------------------------------------
--- Requête 1 : nombre d'événements par event_name
--- Cible : 10 min | Temps : 1 min 30 | Volume : 5,53 Mo
+-- Query 1: number of events per event_name
+-- Target: 10 min | Time: 1 min 30 | Scanned: 5.53 MB
 -- -----------------------------------------------------------------------------
 SELECT
   event_name,
@@ -29,10 +29,10 @@ ORDER BY nb_event DESC;
 
 
 -- -----------------------------------------------------------------------------
--- Requête 2 : utilisateurs, sessions et ratio sessions par utilisateur, par jour
--- Session = user_pseudo_id + ga_session_id. Les sessions sans ga_session_id
--- sont exclues : CONCAT renvoie NULL et COUNT(DISTINCT) ignore les NULL.
--- Cible : 20 min | Temps : 14 min max | Volume : 98,79 Mo
+-- Query 2: users, sessions and sessions per user, per day
+-- Session = user_pseudo_id + ga_session_id. Sessions without ga_session_id
+-- are excluded: CONCAT returns NULL and COUNT(DISTINCT) ignores NULLs.
+-- Target: 20 min | Time: 14 min max | Scanned: 98.79 MB
 -- -----------------------------------------------------------------------------
 WITH cte AS (
   SELECT
@@ -57,12 +57,12 @@ ORDER BY event_date;
 
 
 -- -----------------------------------------------------------------------------
--- Requête 3 : entonnoir en sessions, par jour
--- - nombre total de sessions ;
--- - sessions avec au moins un view_item, add_to_cart, begin_checkout, purchase
---   (quatre comptages séparés, sans ordre dans le temps) ;
--- - taux entre étapes et taux global purchase / view_item, en %.
--- Cible : 35 min | Temps : 30 min, corrections comprises | Volume : 104,33 Mo
+-- Query 3: session-based funnel, per day
+-- - total number of sessions;
+-- - sessions with at least one view_item, add_to_cart, begin_checkout, purchase
+--   (four separate counts, steps not time-ordered);
+-- - step-to-step rates and overall purchase / view_item rate, in %.
+-- Target: 35 min | Time: 30 min, fixes included | Scanned: 104.33 MB
 -- -----------------------------------------------------------------------------
 WITH cte AS (
   SELECT
@@ -107,10 +107,10 @@ ORDER BY event_date;
 
 
 -- -----------------------------------------------------------------------------
--- Requête 4 (contrôle) : sessions distinctes sur toute la semaine
--- Résultat : 31 973, contre 32 049 en additionnant les jours.
--- Écart de 76 = sessions à cheval sur minuit, comptées une fois par jour.
--- Les sessions distinctes ne s'additionnent pas d'un jour à l'autre.
+-- Query 4 (check): distinct sessions over the whole week
+-- Result: 31,973, versus 32,049 when summing the daily counts.
+-- Gap of 76 = sessions crossing midnight, counted once per day.
+-- Distinct sessions are not additive across days.
 -- -----------------------------------------------------------------------------
 WITH cte AS (
   SELECT
