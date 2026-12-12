@@ -30,3 +30,7 @@ Commented SQL queries for exploring the raw Google Analytics 4 export in BigQuer
 | `sql/02_types_valeurs_event_params.sql` | Measures, for five key parameters, which events carry them and in which value column (`string_value` or `int_value`) they are stored. | 87.34 MB |
 | `sql/04_utilisateurs_sessions_par_jour.sql` | Computes users and sessions per day (session = `user_pseudo_id` + `ga_session_id`) and checks that the sessions-per-user ratio is plausible. | 56.86 MB |
 | `sql/05_nb_sessions_funnel.sql` | Counts sessions reaching each funnel step per day (`view_item`, `add_to_cart`, `begin_checkout`, `purchase`) and computes step-to-step and overall conversion rates. Steps are not time-ordered. | 60.16 MB |
+
+## Practice
+
+`practice/` contains timed exercises redone without AI, used to validate each week.
